@@ -772,7 +772,7 @@ if(fine&&G){const c=$('.cur'),l=$('.cur span');const qx=G.quickTo(c,'x',{duratio
 const clock=()=>{try{$('#clock').textContent='Colombia '+new Intl.DateTimeFormat('es-CO',{hour:'2-digit',minute:'2-digit',timeZone:'America/Bogota'}).format(new Date())}catch(e){}};clock();setInterval(clock,30000);
 
 /* ---------- card tilt + holographic foil ---------- */
-if(G&&fine&&!reduce){const card=$('#card');const rx=G.quickTo(card,'rotationX',{duration:.5}),ry=G.quickTo(card,'rotationY',{duration:.5});
+if(G&&fine){const card=$('#card');const rx=G.quickTo(card,'rotationX',{duration:.5}),ry=G.quickTo(card,'rotationY',{duration:.5});
  card.parentNode.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ry((x-.5)*16);rx(-(y-.5)*12);card.style.setProperty('--sh',(100-x*100).toFixed(1)+'%')});
  card.parentNode.addEventListener('pointerleave',()=>{rx(0);ry(0)})}
 document.addEventListener('pointermove',e=>{const h=e.target.closest&&e.target.closest('.holo');if(!h)return;const r=h.getBoundingClientRect();h.style.setProperty('--hx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');h.style.setProperty('--hy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
@@ -903,11 +903,11 @@ function initLiquid(){
  liq.tick=now=>{if(!liq.on)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;tb=rectNow();
   // without a mouse the light drifts across the word by itself (a tap brings it to the finger for a moment)
   const mo=liq.th&&liq.mouse;
-  if(!mo){idle+=dt;if(!(liq.touch>0)){liq.tx=.5+Math.sin(idle*.42)*.55;liq.ty=.55+Math.cos(idle*.7)*.35;const r=cv.getBoundingClientRect(),b=box.getBoundingClientRect();liq.sx=(b.left-r.left+liq.tx*b.width)/r.width;liq.sy=1-(b.top-r.top+(1-liq.ty)*b.height)/r.height}}
+  if(!mo){idle+=reduce?0:dt;if(!(liq.touch>0)){liq.tx=reduce?.28:.5+Math.sin(idle*.42)*.55;liq.ty=reduce?.72:.55+Math.cos(idle*.7)*.35;const r=cv.getBoundingClientRect(),b=box.getBoundingClientRect();liq.sx=(b.left-r.left+liq.tx*b.width)/r.width;liq.sy=1-(b.top-r.top+(1-liq.ty)*b.height)/r.height}}
   if(liq.touch>0)liq.touch-=dt;
-  const want=reduce?0:(mo?1:(liq.touch>0?1:.55));liq.li=(liq.li||0)+(want-(liq.li||0))*.07;
+  const want=mo?1:(liq.touch>0?1:(reduce?.32:.55));liq.li=(liq.li||0)+(want-(liq.li||0))*.07;
   const k=mo?.35:.2;liq.mx+=(liq.tx-liq.mx)*k;liq.my+=(liq.ty-liq.my)*k;liq.fx=(liq.fx??.5)+(liq.sx-(liq.fx??.5))*k;liq.fy=(liq.fy??.5)+(liq.sy-(liq.fy??.5))*k;
-  const fw=reduce?0:(mo?1:(liq.touch>0?.8:0));liq.fl=(liq.fl||0)+(fw-(liq.fl||0))*.08;
+  const fw=mo?1:(liq.touch>0?.8:0);liq.fl=(liq.fl||0)+(fw-(liq.fl||0))*.08;
   liq.flashT=(liq.flashT??9)+dt;if(liq.flashT>3)liq.flash=0;
   U.uTime.value+=reduce?0:dt;U.uLI.value=liq.li;U.uMouse.value.set(liq.mx,liq.my);U.uIntro.value=liq.intro;U.uFlash.value=liq.flash||0;U.uFlashT.value=liq.flashT;U.uMelt.value=liq.melt;
   flare.material.uniforms.uC.value.set(liq.fx,liq.fy);const pf=liq.flash?Math.exp(-liq.flashT*4)*1.4:0;flare.material.uniforms.uLI.value=liq.fl*(1+pf);
