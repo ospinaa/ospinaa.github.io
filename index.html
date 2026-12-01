@@ -543,6 +543,28 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
 .card .hd .hdlogo{width:clamp(100px,10vw,138px);height:auto;flex:none;transform:rotate(-4deg)}
 .pair .card .hd .hdlogo{width:clamp(84px,7vw,110px)}
 @media (max-width:640px){.logo img{height:48px}.pair .card .hd .hdlogo{width:76px}}
+
+/* ---------- featured video: Yo te pago ---------- */
+.vid{margin:0;display:grid;gap:12px}
+.vframe{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0b0b0b;box-shadow:0 0 0 2px rgba(255,128,180,.35),0 24px 50px -24px rgba(243,50,131,.45)}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0b0b0b}
+.vtag{position:absolute;left:14px;top:14px;z-index:2;font-family:var(--fm);font-size:11px;line-height:1;padding:7px 10px;border-radius:999px;background:rgba(11,11,11,.72);color:var(--off);opacity:0;transition:opacity .3s;pointer-events:none}
+.vid[data-state="preview"] .vtag{opacity:1}
+.vbig{position:absolute;left:50%;top:50%;z-index:2;width:clamp(64px,8vw,96px);aspect-ratio:1;margin:0;transform:translate(-50%,-50%);display:grid;place-items:center;border:0;border-radius:50%;background:var(--poppy);color:var(--negro);cursor:pointer;box-shadow:0 0 0 6px rgba(243,50,131,.25),0 14px 30px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s,opacity .3s}
+.vbig svg{width:42%;fill:currentColor;margin-left:8%}
+.vbig:hover,.vbig:focus-visible{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 10px rgba(243,50,131,.3),0 18px 36px rgba(0,0,0,.5)}
+.vbig:focus-visible,.vsound:focus-visible{outline:3px solid var(--off);outline-offset:3px}
+.vsound{position:absolute;right:14px;bottom:14px;z-index:2;border:0;border-radius:999px;padding:10px 14px;font-family:var(--fd);font-weight:800;font-size:14px;line-height:1;background:var(--off);color:var(--negro);cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s,background .2s}
+.vsound:hover{background:var(--poppy)}
+.vid[data-state="preview"] .vsound{opacity:1;transform:none}
+.vid[data-state="preview"] .vbig{opacity:0;pointer-events:none}
+.vid[data-state="full"] .vbig,.vid[data-state="full"] .vsound,.vid[data-state="full"] .vtag{opacity:0;pointer-events:none}
+.vid[data-state="preview"] .vframe{cursor:pointer}
+.vid figcaption{display:grid;gap:4px}
+.vid figcaption b{font-family:var(--fd);font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(22px,2.4vw,32px);line-height:1}
+.vid figcaption>span{color:rgba(249,249,249,.72);font-size:15px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.vchips .chip{font-style:normal}
 </style>
 
 <link rel="icon" type="image/png" href="assets/logo-icon.png">
@@ -696,7 +718,7 @@ $$('.mono-jeo').forEach(s=>{s.innerHTML=['J','E','O'].map((l,i)=>`<circle cx="${
 /* ---------- disciplines ---------- */
 const CATS=[
  {id:'ilustracion',n:1,name:'Ilustración',tone:'poppy',tile:'t-poppy',tk:'tk-poppy',icon:'lapiz',tags:['#personajes','#stickers','#fotomontaje'],d:'Personajes y stickers con trazo propio, del papel al digital, y fotomontajes armados en Photoshop.',stats:[['6','piezas'],['00','marcas'],['00K','alcance']],col:0},
- {id:'animacion',n:2,name:'Animación',tone:'punchy',tile:'t-punchy',tk:'tk-punchy',icon:'chispa',tags:['#motion graphics','#personajes','#loops'],d:'Movimiento para personajes, textos y gráficos en After Effects.',stats:[['00','animaciones'],['00','marcas'],['00K','vistas']],col:1},
+ {id:'animacion',n:2,name:'Animación',tone:'punchy',tile:'t-punchy',tk:'tk-punchy',icon:'chispa',tags:['#motion graphics','#personajes','#loops'],d:'Movimiento para personajes, textos y gráficos en After Effects.',stats:[['01','animaciones'],['00','marcas'],['00K','vistas']],col:1},
  {id:'video',n:3,name:'Edición de video',tone:'pastel',tile:'t-pastel',tk:'tk-pastel',icon:'play',tags:['#reels','#youtube','#publicidad'],d:'Cortes, ritmo y sonido para redes y marcas, armado en Premiere.',stats:[['00','reels'],['00K','vistas'],['+00%','alcance']],col:2},
  {id:'produccion',n:4,name:'Producción audiovisual',tone:'off',tile:'t-negro',tk:'tk-off',icon:'camara',tags:['#idea','#rodaje','#postproducción'],d:'Acompaño la pieza desde la idea hasta la entrega, y uso IA donde suma al proceso.',stats:[['00','producciones'],['00','clientes'],['00K','vistas']],col:3}];
 const pad=n=>String(n).padStart(2,'0');
@@ -730,9 +752,18 @@ const muro=()=>`<div class="muro" role="region" aria-label="Pared de composicion
  </div></div>
  <div class="mfoot"><span class="mcount" aria-hidden="true"><b>01</b> / ${pad(OBRAS.length)}</span><span class="mbar" aria-hidden="true"><i></i></span>
   <button type="button" class="mnav" data-d="-1" aria-label="Ver posters anteriores"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6H2M7 1L2 6l5 5"/></svg></button><button type="button" class="mnav" data-d="1" aria-label="Ver más posters"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg></button></div></div>`;
+const vidFeat=()=>`<figure class="vid" data-state="idle">
+ <div class="vframe">
+  <video class="vv" src="assets/videos/yotepago.mp4" poster="assets/videos/yotepago.webp" playsinline muted loop preload="none" aria-label="Yo te pago, lyric video animado"></video>
+  <span class="vtag" aria-hidden="true">Vista previa sin sonido</span>
+  <button class="vbig" type="button" aria-label="Ver Yo te pago con sonido" data-cursor="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+  <button class="vsound" type="button">Ver con sonido</button>
+ </div>
+ <figcaption><b>Yo te pago</b><span>Lyric video animado en After Effects, 0:35</span><span class="vchips"><i class="chip c-poppy">#lyric video</i><i class="chip c-pastel">#motion graphics</i></span></figcaption>
+</figure>`;
 const LAYOUT={
  ilustracion:c=>muro(),
- animacion:c=>`<div class="feat">${slot(c,1,'16:9','Animación destacada','play')}<div class="side">${[2,3].map(i=>slot(c,i,'16:9','Loop','chispa')).join('')}</div></div><div class="row3">${[4,5,6].map(i=>slot(c,i,'1:1','Motion para redes','chispa')).join('')}</div>`,
+ animacion:c=>`<div class="feat">${vidFeat()}<div class="side">${[2,3].map(i=>slot(c,i,'16:9','Loop','chispa')).join('')}</div></div><div class="row3">${[4,5,6].map(i=>slot(c,i,'1:1','Motion para redes','chispa')).join('')}</div>`,
  video:c=>`<div class="sub"><h3>Reels</h3></div><div class="reels">${[1,2,3,4].map(i=>`<div class="phone" data-slot="${c.id}-${pad(i)}" data-cursor="ver"><div class="body">${ph(i,'9:16','Reel vertical','play')}</div><div class="meta"><div class="pills" style="gap:6px"><span class="chip c-pastel">#reel</span><span class="chip c-poppy">#marca</span></div><b>Nombre del reel</b><div class="mini"><span><b>00K</b>vistas</span><span><b>00</b>guardados</span></div></div></div>`).join('')}</div>
    <div class="sub"><h3>Otros videos</h3></div><div class="players">${[5,6].map(i=>`<div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Video horizontal','play')}${bar}<div class="cap"><b>Nombre del video</b><span class="chip c-pastel">#youtube</span></div></div>`).join('')}</div>`,
  produccion:c=>[1,2].map(i=>`<div class="trailer ${i===2?'rev':''}"><div class="txt"><span class="chip c-poppy">#${i===1?'tráiler':'cortometraje'}</span><h3>Nombre de la producción</h3><p>Proyecto: una o dos líneas sobre la idea, el cliente y tu papel en la producción.</p><a href="#produccion">Ver video</a></div><div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Producción audiovisual','camara')}${bar}</div></div>`).join('')};
@@ -1188,6 +1219,18 @@ function intro(){
  $('#lbx').addEventListener('click',close);$('#lbp').addEventListener('click',()=>show(cur-1));$('#lbn').addEventListener('click',()=>show(cur+1));
  lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('st'))close()});
  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)})}
+/* ---------- featured video: muted preview in view, full play with sound on click ---------- */
+{const box=$('.vid');if(box){const v=box.querySelector('video'),big=box.querySelector('.vbig'),snd=box.querySelector('.vsound'),fr=box.querySelector('.vframe');let seen=false;
+ const set=st=>box.dataset.state=st;
+ const full=()=>{v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;set('full');const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})};
+ big.addEventListener('click',full);snd.addEventListener('click',e=>{e.stopPropagation();full()});
+ fr.addEventListener('click',e=>{if(box.dataset.state==='preview'&&e.target===v)full()});
+ v.addEventListener('ended',()=>{v.controls=false;v.muted=true;v.loop=true;set(reduce?'idle':'preview');if(!reduce&&seen){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}});
+ new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting&&e.intersectionRatio>.35;
+  if(seen){if(box.dataset.state!=='full'&&!reduce){v.preload='auto';v.muted=true;const pr=v.play();if(pr&&pr.then)pr.then(()=>set('preview')).catch(()=>{})}}
+  else if(!v.paused){v.pause();if(box.dataset.state==='full'){v.controls=true}}}),{threshold:[0,.35,.6]}).observe(box);
+}}
+
 /* ---------- the wall: sideways scroller with drag, arrows and paste-in ---------- */
 {const muro=$('.muro');if(muro){const mv=muro.querySelector('.mv'),items=[...muro.querySelectorAll('.pz')],posters=items.filter(i=>!i.classList.contains('libre'));
  const cnt=muro.querySelector('.mcount b'),bar=muro.querySelector('.mbar'),[prev,next]=muro.querySelectorAll('.mnav');
