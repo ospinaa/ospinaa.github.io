@@ -547,6 +547,7 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
 /* ---------- featured video: Yo te pago ---------- */
 .vid{margin:0;display:grid;gap:12px;align-content:start}
 .vfeat{align-items:start}
+.vwide{margin-top:clamp(28px,4vw,48px)}
 .vfeat .side{display:block}
 @media (max-width:980px){.vfeat .side .vid{max-width:420px}}
 .vframe{position:relative;aspect-ratio:var(--var,4/3);border-radius:16px;overflow:hidden;background:#0b0b0b;box-shadow:0 0 0 2px rgba(255,128,180,.35),0 24px 50px -24px rgba(243,50,131,.45)}
@@ -721,7 +722,7 @@ $$('.mono-jeo').forEach(s=>{s.innerHTML=['J','E','O'].map((l,i)=>`<circle cx="${
 /* ---------- disciplines ---------- */
 const CATS=[
  {id:'ilustracion',n:1,name:'Ilustración',tone:'poppy',tile:'t-poppy',tk:'tk-poppy',icon:'lapiz',tags:['#personajes','#stickers','#fotomontaje'],d:'Personajes y stickers con trazo propio, del papel al digital, y fotomontajes armados en Photoshop.',stats:[['6','piezas'],['00','marcas'],['00K','alcance']],col:0},
- {id:'animacion',n:2,name:'Animación',tone:'punchy',tile:'t-punchy',tk:'tk-punchy',icon:'chispa',tags:['#motion graphics','#personajes','#loops'],d:'Movimiento para personajes, textos y gráficos en After Effects.',stats:[['02','animaciones'],['00','marcas'],['00K','vistas']],col:1},
+ {id:'animacion',n:2,name:'Animación',tone:'punchy',tile:'t-punchy',tk:'tk-punchy',icon:'chispa',tags:['#motion graphics','#personajes','#loops'],d:'Movimiento para personajes, textos y gráficos en After Effects.',stats:[['03','animaciones'],['00','marcas'],['00K','vistas']],col:1},
  {id:'video',n:3,name:'Edición de video',tone:'pastel',tile:'t-pastel',tk:'tk-pastel',icon:'play',tags:['#reels','#youtube','#publicidad'],d:'Cortes, ritmo y sonido para redes y marcas, armado en Premiere.',stats:[['00','reels'],['00K','vistas'],['+00%','alcance']],col:2},
  {id:'produccion',n:4,name:'Producción audiovisual',tone:'off',tile:'t-negro',tk:'tk-off',icon:'camara',tags:['#idea','#rodaje','#postproducción'],d:'Acompaño la pieza desde la idea hasta la entrega, y uso IA donde suma al proceso.',stats:[['00','producciones'],['00','clientes'],['00K','vistas']],col:3}];
 const pad=n=>String(n).padStart(2,'0');
@@ -757,8 +758,9 @@ const muro=()=>`<div class="muro" role="region" aria-label="Pared de composicion
   <button type="button" class="mnav" data-d="-1" aria-label="Ver posters anteriores"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6H2M7 1L2 6l5 5"/></svg></button><button type="button" class="mnav" data-d="1" aria-label="Ver más posters"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg></button></div></div>`;
 const VIDS=[
  {s:'yotepago',ar:'4/3',t:'Yo te pago',d:'Lyric video animado en After Effects, 0:35',lab:'Yo te pago, lyric video animado',chips:[['c-poppy','#lyric video'],['c-pastel','#motion graphics']]},
- {s:'promo',ar:'9/16',t:'Tu marca merece moverse',d:'Motion graphic promocional en After Effects, 0:26',lab:'Tu marca merece moverse, motion graphic promocional',chips:[['c-poppy','#motion graphics'],['c-pastel','#promo vertical']]}];
-const vidCard=o=>`<figure class="vid" data-state="idle" style="--var:${o.ar}">
+ {s:'promo',ar:'9/16',t:'Tu marca merece moverse',d:'Motion graphic promocional en After Effects, 0:26',lab:'Tu marca merece moverse, motion graphic promocional',chips:[['c-poppy','#motion graphics'],['c-pastel','#promo vertical']]},
+ {s:'loop',ar:'16/9',pv:'8,76',t:'Videoclip lo-fi',d:'Animación en loop con ilustración propia, 1:30',lab:'Videoclip lo-fi, animación en loop',chips:[['c-poppy','#loop'],['c-pastel','#ilustración animada']]}];
+const vidCard=o=>`<figure class="vid" data-state="idle" style="--var:${o.ar}"${o.pv?` data-pv="${o.pv}"`:''}>
  <div class="vframe">
   <video class="vv" src="assets/videos/${o.s}.mp4" poster="assets/videos/${o.s}.webp" playsinline muted loop preload="none" aria-label="${esc(o.lab)}"></video>
   <span class="vtag" aria-hidden="true">Vista previa sin sonido</span>
@@ -769,7 +771,7 @@ const vidCard=o=>`<figure class="vid" data-state="idle" style="--var:${o.ar}">
 </figure>`;
 const LAYOUT={
  ilustracion:c=>muro(),
- animacion:c=>`<div class="feat vfeat">${vidCard(VIDS[0])}<div class="side">${vidCard(VIDS[1])}</div></div><div class="row3">${[4,5,6].map(i=>slot(c,i,'1:1','Motion para redes','chispa')).join('')}</div>`,
+ animacion:c=>`<div class="feat vfeat">${vidCard(VIDS[0])}<div class="side">${vidCard(VIDS[1])}</div></div><div class="vwide">${vidCard(VIDS[2])}</div><div class="row3">${[4,5,6].map(i=>slot(c,i,'1:1','Motion para redes','chispa')).join('')}</div>`,
  video:c=>`<div class="sub"><h3>Reels</h3></div><div class="reels">${[1,2,3,4].map(i=>`<div class="phone" data-slot="${c.id}-${pad(i)}" data-cursor="ver"><div class="body">${ph(i,'9:16','Reel vertical','play')}</div><div class="meta"><div class="pills" style="gap:6px"><span class="chip c-pastel">#reel</span><span class="chip c-poppy">#marca</span></div><b>Nombre del reel</b><div class="mini"><span><b>00K</b>vistas</span><span><b>00</b>guardados</span></div></div></div>`).join('')}</div>
    <div class="sub"><h3>Otros videos</h3></div><div class="players">${[5,6].map(i=>`<div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Video horizontal','play')}${bar}<div class="cap"><b>Nombre del video</b><span class="chip c-pastel">#youtube</span></div></div>`).join('')}</div>`,
  produccion:c=>[1,2].map(i=>`<div class="trailer ${i===2?'rev':''}"><div class="txt"><span class="chip c-poppy">#${i===1?'tráiler':'cortometraje'}</span><h3>Nombre de la producción</h3><p>Proyecto: una o dos líneas sobre la idea, el cliente y tu papel en la producción.</p><a href="#produccion">Ver video</a></div><div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Producción audiovisual','camara')}${bar}</div></div>`).join('')};
@@ -1228,7 +1230,8 @@ function intro(){
 /* ---------- featured video: muted preview in view, full play with sound on click ---------- */
 {const boxes=$$('.vid');const stopOthers=me=>boxes.forEach(o=>{if(o!==me&&o.dataset.state==='full'){const w=o.querySelector('video');w.pause();w.controls=false;w.muted=true;w.loop=true;o.dataset.state='idle'}});
  if(boxes.length){boxes.forEach(box=>{const v=box.querySelector('video'),big=box.querySelector('.vbig'),snd=box.querySelector('.vsound'),fr=box.querySelector('.vframe');let seen=false;
- const set=st=>box.dataset.state=st;
+ const set=st=>box.dataset.state=st;const pv=(box.dataset.pv||'').split(',').map(Number).filter(n=>!isNaN(n)&&box.dataset.pv);
+ if(pv.length===2)v.addEventListener('timeupdate',()=>{if(box.dataset.state!=='full'&&(v.currentTime>pv[1]||v.currentTime<pv[0]-.5))v.currentTime=pv[0]});
  const full=()=>{stopOthers(box);v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;set('full');const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})};
  big.addEventListener('click',full);snd.addEventListener('click',e=>{e.stopPropagation();full()});
  fr.addEventListener('click',e=>{if(box.dataset.state==='preview'&&e.target===v)full()});
