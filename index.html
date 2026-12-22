@@ -569,6 +569,14 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
 .vid figcaption>span{color:rgba(249,249,249,.72);font-size:15px}
 .vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .vchips .chip{font-style:normal}
+/* a real reel inside the phone frame */
+.phone .vframe{border-radius:26px;box-shadow:none}
+.phone .vframe::after{content:"";position:absolute;top:10px;left:50%;width:30%;height:16px;margin-left:-15%;background:var(--negro);border-radius:999px;z-index:1;pointer-events:none}
+.phone .vtag{top:36px}
+.phone .meta .rd{color:rgba(249,249,249,.72);font-size:14px;line-height:1.4}
+.phone.vid[data-state="full"]:hover .body{transform:none}
+.phone.vid[data-state="full"] .vframe::after{opacity:0}
+@media (max-width:640px){.phone .vtag{display:none}.phone .vsound{right:10px;bottom:10px;padding:8px 11px;font-size:12px}}
 </style>
 
 <link rel="icon" type="image/png" href="assets/logo-icon.png">
@@ -723,7 +731,7 @@ $$('.mono-jeo').forEach(s=>{s.innerHTML=['J','E','O'].map((l,i)=>`<circle cx="${
 const CATS=[
  {id:'ilustracion',n:1,name:'Ilustración',tone:'poppy',tile:'t-poppy',tk:'tk-poppy',icon:'lapiz',tags:['#personajes','#stickers','#fotomontaje'],d:'Personajes y stickers con trazo propio, del papel al digital, y fotomontajes armados en Photoshop.',stats:[['6','piezas'],['00','marcas'],['00K','alcance']],col:0},
  {id:'animacion',n:2,name:'Animación',tone:'punchy',tile:'t-punchy',tk:'tk-punchy',icon:'chispa',tags:['#motion graphics','#personajes','#loops'],d:'Movimiento para personajes, textos y gráficos en After Effects.',stats:[['03','animaciones'],['00','marcas'],['00K','vistas']],col:1},
- {id:'video',n:3,name:'Edición de video',tone:'pastel',tile:'t-pastel',tk:'tk-pastel',icon:'play',tags:['#reels','#youtube','#publicidad'],d:'Cortes, ritmo y sonido para redes y marcas, armado en Premiere.',stats:[['00','reels'],['00K','vistas'],['+00%','alcance']],col:2},
+ {id:'video',n:3,name:'Edición de video',tone:'pastel',tile:'t-pastel',tk:'tk-pastel',icon:'play',tags:['#reels','#youtube','#publicidad'],d:'Cortes, ritmo y sonido para redes y marcas, armado en Premiere.',stats:[['01','reels'],['00K','vistas'],['+00%','alcance']],col:2},
  {id:'produccion',n:4,name:'Producción audiovisual',tone:'off',tile:'t-negro',tk:'tk-off',icon:'camara',tags:['#idea','#rodaje','#postproducción'],d:'Acompaño la pieza desde la idea hasta la entrega, y uso IA donde suma al proceso.',stats:[['00','producciones'],['00','clientes'],['00K','vistas']],col:3}];
 const pad=n=>String(n).padStart(2,'0');
 const ph=(i,ar,label,ic)=>`<div class="ph" style="--ar:${ar.replace(':','/')}"><span class="k">ESPACIO ${pad(i)}</span><span class="f">${ar}</span>${icon(ic)}<span class="add">${esc(label)}</span></div>`;
@@ -769,10 +777,21 @@ const vidCard=o=>`<figure class="vid" data-state="idle" style="--var:${o.ar}"${o
  </div>
  <figcaption><b>${esc(o.t)}</b><span>${esc(o.d)}</span><span class="vchips">${o.chips.map(c=>`<i class="chip ${c[0]}">${esc(c[1])}</i>`).join('')}</span></figcaption>
 </figure>`;
+const REELS=[
+ {s:'terreno',ar:'9/16',t:'Lote Cañasgordas',d:'Reel inmobiliario con dron, mapa 3D e IA, 0:52',lab:'Lote Cañasgordas, reel inmobiliario',chips:[['c-pastel','#reel'],['c-poppy','#inmobiliaria']]}];
+const reelCard=(o,c,i)=>`<div class="phone vid" data-state="idle" data-slot="${c.id}-${pad(i)}" style="--var:${o.ar}">
+ <div class="body"><div class="vframe">
+  <video class="vv" src="assets/videos/${o.s}.mp4" poster="assets/videos/${o.s}.webp" playsinline muted loop preload="none" aria-label="${esc(o.lab)}"></video>
+  <span class="vtag" aria-hidden="true">Vista previa sin sonido</span>
+  <button class="vbig" type="button" aria-label="Ver ${esc(o.t)} con sonido" data-cursor="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+  <button class="vsound" type="button">Ver con sonido</button>
+ </div></div>
+ <div class="meta"><div class="pills" style="gap:6px">${o.chips.map(k=>`<span class="chip ${k[0]}">${esc(k[1])}</span>`).join('')}</div><b>${esc(o.t)}</b><span class="rd">${esc(o.d)}</span></div>
+</div>`;
 const LAYOUT={
  ilustracion:c=>muro(),
  animacion:c=>`<div class="feat vfeat">${vidCard(VIDS[0])}<div class="side">${vidCard(VIDS[1])}</div></div><div class="vwide">${vidCard(VIDS[2])}</div><div class="row3">${[4,5,6].map(i=>slot(c,i,'1:1','Motion para redes','chispa')).join('')}</div>`,
- video:c=>`<div class="sub"><h3>Reels</h3></div><div class="reels">${[1,2,3,4].map(i=>`<div class="phone" data-slot="${c.id}-${pad(i)}" data-cursor="ver"><div class="body">${ph(i,'9:16','Reel vertical','play')}</div><div class="meta"><div class="pills" style="gap:6px"><span class="chip c-pastel">#reel</span><span class="chip c-poppy">#marca</span></div><b>Nombre del reel</b><div class="mini"><span><b>00K</b>vistas</span><span><b>00</b>guardados</span></div></div></div>`).join('')}</div>
+ video:c=>`<div class="sub"><h3>Reels</h3></div><div class="reels">${[1,2,3,4].map(i=>REELS[i-1]?reelCard(REELS[i-1],c,i):`<div class="phone" data-slot="${c.id}-${pad(i)}" data-cursor="ver"><div class="body">${ph(i,'9:16','Reel vertical','play')}</div><div class="meta"><div class="pills" style="gap:6px"><span class="chip c-pastel">#reel</span><span class="chip c-poppy">#marca</span></div><b>Nombre del reel</b><div class="mini"><span><b>00K</b>vistas</span><span><b>00</b>guardados</span></div></div></div>`).join('')}</div>
    <div class="sub"><h3>Otros videos</h3></div><div class="players">${[5,6].map(i=>`<div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Video horizontal','play')}${bar}<div class="cap"><b>Nombre del video</b><span class="chip c-pastel">#youtube</span></div></div>`).join('')}</div>`,
  produccion:c=>[1,2].map(i=>`<div class="trailer ${i===2?'rev':''}"><div class="txt"><span class="chip c-poppy">#${i===1?'tráiler':'cortometraje'}</span><h3>Nombre de la producción</h3><p>Proyecto: una o dos líneas sobre la idea, el cliente y tu papel en la producción.</p><a href="#produccion">Ver video</a></div><div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Producción audiovisual','camara')}${bar}</div></div>`).join('')};
 $('#tiles').innerHTML=CATS.map(c=>`<a class="tile ${c.tile}" href="#${c.id}" data-go="#${c.id}" data-cat="${c.col}" data-cursor="entrar"><span class="num"><span>${pad(c.n)}</span><span>/04</span></span>${icon(c.icon)}<b>${esc(c.name)}</b><small>Ver proyectos</small></a>`).join('');
