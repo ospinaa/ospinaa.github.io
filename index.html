@@ -577,6 +577,75 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
 .phone.vid[data-state="full"]:hover .body{transform:none}
 .phone.vid[data-state="full"] .vframe::after{opacity:0}
 @media (max-width:640px){.phone .vtag{display:none}.phone .vsound{right:10px;bottom:10px;padding:8px 11px;font-size:12px}}
+
+/* ---------- 05 páginas web ---------- */
+.t-web{--c:var(--blanco);--i:var(--negro)}
+.t-web .ic{color:var(--poppy)}
+@media (min-width:981px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}.tile{min-height:clamp(250px,22vw,310px)}.tile b{font-size:clamp(24px,2.15vw,36px)}}
+@media (max-width:980px){.tile:last-child:nth-child(odd){grid-column:1/-1;min-height:150px}}
+.webs{display:grid;gap:clamp(48px,7vw,96px);padding:6px clamp(0px,1.4vw,18px) 18px 0}
+.wc{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);padding:clamp(14px,1.6vw,22px);background:var(--off);color:var(--negro);border-radius:28px;text-decoration:none;box-shadow:10px 12px 0 0 var(--poppy);transform:rotate(-.7deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.25),box-shadow .3s}
+.wc.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);transform:rotate(.7deg)}
+.wc.rev .wshot{order:2}
+.wc:hover,.wc:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:16px 19px 0 0 var(--poppy)}
+.wc:active{transform:translateY(-1px);box-shadow:5px 6px 0 0 var(--poppy);transition-duration:.12s}
+.wc:focus-visible{outline:3px solid var(--pastel);outline-offset:8px}
+.wshot{position:relative;align-self:start;padding-bottom:clamp(16px,2vw,30px)}
+.wbr{border-radius:16px;overflow:hidden;background:var(--negro);box-shadow:0 0 0 2px var(--negro),0 20px 40px -22px rgba(0,0,0,.6)}
+.wbar{display:flex;align-items:center;gap:12px;padding:9px 12px}
+.wbar .dots{display:flex;gap:6px;flex:none}
+.wbar .dots i{width:11px;height:11px;border-radius:50%;background:var(--poppy)}
+.wbar .dots i:nth-child(2){background:var(--punchy)}.wbar .dots i:nth-child(3){background:var(--pastel)}
+.wurl{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:999px;background:#242424;color:var(--off);font-family:var(--fm);font-size:13px;transition:background .25s,color .25s}
+.wurl>svg{width:14px;height:14px;flex:none;opacity:.7}
+.wurl>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wurl b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--negro);color:var(--pastel)}
+.wurl b svg{width:13px;height:13px}
+.wc:hover .wurl,.wc:focus-visible .wurl{background:var(--poppy);color:var(--negro)}
+.wv{position:relative;aspect-ratio:16/10;overflow:hidden;background:#efe8de}
+.wv img{display:block;width:100%;height:auto;transform:translateY(0);transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.wc:hover .wv img,.wc:focus-visible .wv img{transform:translateY(var(--py,0));transition:transform 11s cubic-bezier(.42,0,.38,1)}
+.wc.auto .wv img{animation:wpan 11s cubic-bezier(.42,0,.38,1) .8s infinite alternate}
+@keyframes wpan{to{transform:translateY(var(--py,0))}}
+.wph{position:absolute;right:clamp(-30px,-2vw,-14px);bottom:0;width:clamp(112px,11.5vw,168px);padding:6px;border-radius:24px;background:var(--negro);box-shadow:0 0 0 2px var(--off),0 0 0 4px var(--negro),12px 16px 28px rgba(0,0,0,.32);transform:rotate(4deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.25)}
+.wph .wv{aspect-ratio:9/19.5;border-radius:18px}
+.wc.rev .wph{right:auto;left:clamp(-30px,-2vw,-14px);transform:rotate(-4deg)}
+.wc:hover .wph,.wc:focus-visible .wph{transform:rotate(0) translateY(-10px)}
+.winfo{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(6px,1vw,16px) clamp(4px,1vw,14px) 2px 0}
+.wc.rev .winfo{padding-left:clamp(4px,1vw,14px)}
+.winfo .k{margin:0;font-family:var(--fm);font-size:13px;color:#5a5a5a}
+.winfo h3{margin:0;font-family:var(--fd);font-weight:900;font-stretch:66%;font-size:clamp(40px,4.4vw,70px);line-height:.88;text-transform:uppercase;letter-spacing:-.01em}
+.winfo .d{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.55;color:#2b2b2b;max-width:42ch}
+.wtags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.wtags li{font-family:var(--fd);font-weight:800;font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--negro)}
+.wgo{margin-top:auto;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--poppy);color:var(--negro);box-shadow:0 0 0 2px var(--negro);transition:background .25s,color .25s}
+.wgo b{font-family:var(--fd);font-weight:900;font-stretch:66%;font-size:clamp(22px,1.9vw,30px);line-height:1;text-transform:uppercase}
+.wgo .ar{flex:none;width:clamp(42px,3.6vw,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--negro);color:var(--pastel);transition:background .25s,color .25s}
+.wgo .ar svg{width:46%;height:46%;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.wc:hover .wgo,.wc:focus-visible .wgo{background:var(--negro);color:var(--poppy)}
+.wc:hover .wgo .ar,.wc:focus-visible .wgo .ar{background:var(--poppy);color:var(--negro)}
+.wc:hover .wgo .ar svg,.wc:focus-visible .wgo .ar svg{transform:translate(2px,-2px) scale(1.12)}
+.wnote{align-self:center;margin-top:-4px;font-family:var(--fm);font-size:11px;color:#6a6a6a}
+.wburst{position:absolute;top:clamp(-34px,-2.4vw,-22px);right:clamp(-26px,-1.6vw,-12px);width:clamp(78px,7vw,104px);transform:rotate(12deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
+.wc.rev .wburst{right:auto;left:clamp(-26px,-1.6vw,-12px);transform:rotate(-12deg)}
+.wburst polygon{fill:var(--pastel);stroke:var(--negro);stroke-width:2.5;stroke-linejoin:round}
+.wburst text{font-family:var(--fd);font-weight:900;font-size:15px;text-anchor:middle;fill:var(--negro)}
+.wc:hover .wburst{transform:rotate(-6deg) scale(1.08)}
+@media (max-width:860px){
+ .wc,.wc.rev{grid-template-columns:minmax(0,1fr);gap:20px;border-radius:22px;transform:rotate(-.8deg)}
+ .wc.rev .wshot{order:0}
+ .wc.rev .wph{left:auto;right:-10px;transform:rotate(4deg)}
+ .wc.rev .wburst{left:auto;right:-10px;transform:rotate(12deg)}
+ .wc.rev .winfo{padding-left:0}
+ .wph{right:-10px;width:32%}
+ .wv{aspect-ratio:4/3.3}
+ .winfo{gap:12px;padding:2px 4px 2px}
+ .wgo{padding-left:20px}
+}
+@media (max-width:640px){.webs{padding-right:12px}.wbar{padding:8px 10px;gap:9px}.wbar .dots i{width:9px;height:9px}.wurl{font-size:11.5px;padding-left:10px}.wburst{top:-30px;right:-6px;width:70px}}
+@media (prefers-reduced-motion:reduce){.wc.auto .wv img{animation:none}}
+@media (max-width:900px){.dlist li:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:901px) and (max-height:800px){.dlist a{padding:7px 0}}
 </style>
 
 <link rel="icon" type="image/png" href="assets/logo-icon.png">
@@ -606,6 +675,7 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
   <a href="#animacion" data-go="#animacion">Animación</a>
   <a href="#video" data-go="#video">Video</a>
   <a href="#produccion" data-go="#produccion">Producción</a>
+  <a href="#web" data-go="#web">Web</a>
   <a href="#contacto" data-go="#contacto">Contacto</a>
 </div>
 
@@ -617,14 +687,14 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
   <canvas id="hgl" aria-hidden="true"></canvas>
   <div class="hrow">
     <p class="meta"><b>Portafolio 2026</b><span id="clockH">Colombia</span></p>
-    <p class="meta r"><b>Creativo multimedia</b>Ilustración, animación, video</p>
+    <p class="meta r"><b>Creativo multimedia</b>Ilustración, animación, video, web</p>
   </div>
   <div class="hcenter">
     <div class="ttl" id="ttlbox"><h1><span class="sr">Portafolio de Juan Esteban Ospina</span><img src="assets/titulo.webp" alt=""></h1></div>
     <p class="who"><strong>Juan Esteban Ospina</strong><i></i><span>Creativo multimedia</span></p>
   </div>
   <div class="hbot">
-    <div class="intro"><p>Ilustración, animación, edición de video y producción audiovisual con carácter urbano, para marcas y proyectos propios.</p>
+    <div class="intro"><p>Ilustración, animación, video y páginas web con carácter urbano, para marcas y proyectos propios.</p>
       <div class="ctas"><a class="btn pri" href="#disciplinas" data-go="#disciplinas">Ver trabajos<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn sec" href="#contacto" data-go="#contacto">Hablemos</a></div></div>
     <p class="cue"><i></i>Desliza</p>
     <ul class="dlist" aria-label="Disciplinas">
@@ -632,6 +702,7 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
       <li><a href="#animacion" data-go="#animacion"><span>02</span>Animación<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5"/></svg></a></li>
       <li><a href="#video" data-go="#video"><span>03</span>Edición de video<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5"/></svg></a></li>
       <li><a href="#produccion" data-go="#produccion"><span>04</span>Producción audiovisual<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5"/></svg></a></li>
+      <li><a href="#web" data-go="#web"><span>05</span>Páginas web<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5"/></svg></a></li>
     </ul>
   </div>
  </div>
@@ -674,7 +745,7 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
 
 <section class="hub" id="disciplinas">
   <div class="wrap">
-    <div class="hub-head"><h2 class="h-sec">Elige una disciplina</h2><p>Cuatro disciplinas, un mismo criterio. Entra a cada una para ver los proyectos.</p></div>
+    <div class="hub-head"><h2 class="h-sec">Elige una disciplina</h2><p>Cinco disciplinas, un mismo criterio. Entra a cada una para ver los proyectos.</p></div>
     <div class="tiles" id="tiles"></div>
   </div>
 </section>
@@ -719,7 +790,7 @@ let done=false;
 
 /* ---------- icons, stars, monogram ---------- */
 const P={lapiz:'M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3',chispa:'M12 2.5l2.3 6.9 7.2.6-5.6 4.5 1.9 7-5.8-4-5.8 4 1.9-7L2.5 10l7.2-.6z',play:'M7 4.5v15l13-7.5z',camara:'M3 8h4l2-3h6l2 3h4v11H3zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
- sobre:'M3 6h18v12H3zM3 7l9 7 9-7',insta:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',nota:'M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4c1 2.5 3 4 6 4',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',chat:'M4 5h16v11H9l-5 4z'};
+ sobre:'M3 6h18v12H3zM3 7l9 7 9-7',insta:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',nota:'M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4c1 2.5 3 4 6 4',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',chat:'M4 5h16v11H9l-5 4z',web:'M3 5h18v14H3zM3 9h18M6.5 7h.01M9.5 7h.01'};
 const FILL={chispa:1,play:1};
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="${FILL[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="${FILL[k]?0:2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]}"/></svg>`;
 const star=(n,r1,r2,cx=50,cy=50)=>Array.from({length:n*2},(_,i)=>{const r=i%2?r2:r1,a=Math.PI*i/n-Math.PI/2;return (cx+Math.cos(a)*r).toFixed(1)+','+(cy+Math.sin(a)*r).toFixed(1)}).join(' ');
@@ -732,7 +803,8 @@ const CATS=[
  {id:'ilustracion',n:1,name:'Ilustración',tone:'poppy',tile:'t-poppy',tk:'tk-poppy',icon:'lapiz',tags:['#personajes','#stickers','#fotomontaje'],d:'Personajes y stickers con trazo propio, del papel al digital, y fotomontajes armados en Photoshop.',stats:[['6','piezas'],['00','marcas'],['00K','alcance']],col:0},
  {id:'animacion',n:2,name:'Animación',tone:'punchy',tile:'t-punchy',tk:'tk-punchy',icon:'chispa',tags:['#motion graphics','#personajes','#loops'],d:'Movimiento para personajes, textos y gráficos en After Effects.',stats:[['03','animaciones'],['00','marcas'],['00K','vistas']],col:1},
  {id:'video',n:3,name:'Edición de video',tone:'pastel',tile:'t-pastel',tk:'tk-pastel',icon:'play',tags:['#reels','#youtube','#publicidad'],d:'Cortes, ritmo y sonido para redes y marcas, armado en Premiere.',stats:[['01','reels'],['00K','vistas'],['+00%','alcance']],col:2},
- {id:'produccion',n:4,name:'Producción audiovisual',tone:'off',tile:'t-negro',tk:'tk-off',icon:'camara',tags:['#idea','#rodaje','#postproducción'],d:'Acompaño la pieza desde la idea hasta la entrega, y uso IA donde suma al proceso.',stats:[['00','producciones'],['00','clientes'],['00K','vistas']],col:3}];
+ {id:'produccion',n:4,name:'Producción audiovisual',tone:'off',tile:'t-negro',tk:'tk-off',icon:'camara',tags:['#idea','#rodaje','#postproducción'],d:'Acompaño la pieza desde la idea hasta la entrega, y uso IA donde suma al proceso.',stats:[['00','producciones'],['00','clientes'],['00K','vistas']],col:3},
+ {id:'web',n:5,name:'Páginas web',tone:'poppy',tile:'t-web',tk:'tk-poppy',icon:'web',tags:['#tiendas online','#diseño web','#responsive'],d:'Páginas que se ven bien en el celular y que el cliente puede actualizar sin saber de código.',stats:[['01','página'],['01','marca'],['00K','visitas']],col:4}];
 const pad=n=>String(n).padStart(2,'0');
 const ph=(i,ar,label,ic)=>`<div class="ph" style="--ar:${ar.replace(':','/')}"><span class="k">ESPACIO ${pad(i)}</span><span class="f">${ar}</span>${icon(ic)}<span class="add">${esc(label)}</span></div>`;
 const slot=(c,i,ar,label,ic)=>`<figure class="slot" data-slot="${c.id}-${pad(i)}" data-cursor="ver">${ph(i,ar,label,ic)}<figcaption><b>Nombre del proyecto</b><span>${esc(label)}</span></figcaption></figure>`;
@@ -788,17 +860,42 @@ const reelCard=(o,c,i)=>`<div class="phone vid" data-state="idle" data-slot="${c
  </div></div>
  <div class="meta"><div class="pills" style="gap:6px">${o.chips.map(k=>`<span class="chip ${k[0]}">${esc(k[1])}</span>`).join('')}</div><b>${esc(o.t)}</b><span class="rd">${esc(o.d)}</span></div>
 </div>`;
+const WEBS=[
+ {s:'atelier',t:'Isabella Cruz Atelier',url:'https://isabellacruzatelier.netlify.app/',host:'isabellacruzatelier.netlify.app',k:'Tienda online de ropa, Cali',
+  d:'La página de una diseñadora de ropa caleña. Las clientas eligen prenda, talla y color, arman su bolso y mandan el pedido por WhatsApp. Isabella cambia prendas y precios desde una hoja de Google, sin tocar código.',
+  tags:['Diseño web','Catálogo en Google Sheets','Pedidos por WhatsApp','Responsive'],pc:[1100,5398],cel:[380,4287]}];
+const LOCK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h8v6H4zM5.8 7.5V5.6a2.2 2.2 0 0 1 4.4 0v1.9"/></svg>';
+const OUT='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>';
+const webCard=(o,i)=>`<a class="wc${i%2?' rev':''}" href="${o.url}" target="_blank" rel="noopener" data-cursor="visitar" aria-label="Visitar la página de ${esc(o.t)}. Se abre en otra pestaña.">
+ <div class="wshot">
+  <div class="wbr">
+   <div class="wbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="wurl">${LOCK}<span>${esc(o.host)}</span><b>${OUT}</b></span></div>
+   <div class="wv"><img src="assets/web/${o.s}-pc.webp" width="${o.pc[0]}" height="${o.pc[1]}" alt="" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="wph" aria-hidden="true"><div class="wv"><img src="assets/web/${o.s}-cel.webp" width="${o.cel[0]}" height="${o.cel[1]}" alt="" loading="lazy" decoding="async"></div></div>
+ </div>
+ <div class="winfo">
+  <p class="k">${esc(o.k)}</p>
+  <h3>${esc(o.t)}</h3>
+  <p class="d">${esc(o.d)}</p>
+  <ul class="wtags">${o.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <span class="wgo"><b>Visitar la página</b><span class="ar">${OUT}</span></span>
+  <small class="wnote">Se abre en otra pestaña</small>
+ </div>
+ <svg class="wburst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="${star(12,50,38)}"/><text x="50" y="47">EN</text><text x="50" y="62">LÍNEA</text></svg>
+</a>`;
 const LAYOUT={
  ilustracion:c=>muro(),
  animacion:c=>`<div class="feat vfeat">${vidCard(VIDS[0])}<div class="side">${vidCard(VIDS[1])}</div></div><div class="vwide">${vidCard(VIDS[2])}</div><div class="row3">${[4,5,6].map(i=>slot(c,i,'1:1','Motion para redes','chispa')).join('')}</div>`,
  video:c=>`<div class="sub"><h3>Reels</h3></div><div class="reels">${[1,2,3,4].map(i=>REELS[i-1]?reelCard(REELS[i-1],c,i):`<div class="phone" data-slot="${c.id}-${pad(i)}" data-cursor="ver"><div class="body">${ph(i,'9:16','Reel vertical','play')}</div><div class="meta"><div class="pills" style="gap:6px"><span class="chip c-pastel">#reel</span><span class="chip c-poppy">#marca</span></div><b>Nombre del reel</b><div class="mini"><span><b>00K</b>vistas</span><span><b>00</b>guardados</span></div></div></div>`).join('')}</div>
    <div class="sub"><h3>Otros videos</h3></div><div class="players">${[5,6].map(i=>`<div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Video horizontal','play')}${bar}<div class="cap"><b>Nombre del video</b><span class="chip c-pastel">#youtube</span></div></div>`).join('')}</div>`,
+ web:c=>`<div class="webs">${WEBS.map(webCard).join('')}</div>`,
  produccion:c=>[1,2].map(i=>`<div class="trailer ${i===2?'rev':''}"><div class="txt"><span class="chip c-poppy">#${i===1?'tráiler':'cortometraje'}</span><h3>Nombre de la producción</h3><p>Proyecto: una o dos líneas sobre la idea, el cliente y tu papel en la producción.</p><a href="#produccion">Ver video</a></div><div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Producción audiovisual','camara')}${bar}</div></div>`).join('')};
-$('#tiles').innerHTML=CATS.map(c=>`<a class="tile ${c.tile}" href="#${c.id}" data-go="#${c.id}" data-cat="${c.col}" data-cursor="entrar"><span class="num"><span>${pad(c.n)}</span><span>/04</span></span>${icon(c.icon)}<b>${esc(c.name)}</b><small>Ver proyectos</small></a>`).join('');
+$('#tiles').innerHTML=CATS.map(c=>`<a class="tile ${c.tile}" href="#${c.id}" data-go="#${c.id}" data-cat="${c.col}" data-cursor="entrar"><span class="num"><span>${pad(c.n)}</span><span>/${pad(CATS.length)}</span></span>${icon(c.icon)}<b>${esc(c.name)}</b><small>Ver proyectos</small></a>`).join('');
 $('#levels').innerHTML=CATS.map((c,k)=>`<section class="lvl lv-${c.tone}" id="${c.id}">
   <div class="tk ${c.tk} ${k%2?'tilt-b':'tilt-a'}"><div class="tr" data-dir="${k%2?1:-1}" data-words="${esc(c.name)}"></div></div>
   <div class="wrap">
-    <div class="lhead"><div><p class="num">DISCIPLINA ${pad(c.n)} / 04</p><h2 class="h-sec">${esc(c.name)}</h2><div class="tags">${c.tags.map((t,i)=>`<span class="chip ${['c-poppy','c-pastel','c-out'][i]}">${esc(t)}</span>`).join('')}</div></div>
+    <div class="lhead"><div><p class="num">DISCIPLINA ${pad(c.n)} / ${pad(CATS.length)}</p><h2 class="h-sec">${esc(c.name)}</h2><div class="tags">${c.tags.map((t,i)=>`<span class="chip ${['c-poppy','c-pastel','c-out'][i]}">${esc(t)}</span>`).join('')}</div></div>
     <div><p class="d">${esc(c.d)}</p><div class="stats">${c.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div><p class="todo">Cifras por completar</p></div></div>
     ${LAYOUT[c.id](c)}
   </div></section>`).join('');
@@ -823,6 +920,14 @@ $('#toTop').onclick=()=>goTo('#inicio');
 menuBtn.onclick=openMenu;$('#menuClose').onclick=closeMenu;addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))closeMenu()});
 
 
+
+/* ---------- web cases: scroll the captured page inside its frame ---------- */
+{const wcs=$$('.wc');if(wcs.length){
+ const fit=v=>{const im=v.querySelector('img');if(im&&im.offsetHeight)v.style.setProperty('--py',-Math.max(0,im.offsetHeight-v.offsetHeight)+'px')};
+ const ro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>fit(e.target))):null;
+ wcs.forEach(w=>$$('.wv',w).forEach(v=>{fit(v);ro&&ro.observe(v);const im=v.querySelector('img');im&&im.addEventListener('load',()=>fit(v))}));
+ if(!fine&&!reduce)wcs.forEach(w=>new IntersectionObserver(es=>es.forEach(e=>w.classList.toggle('auto',e.isIntersecting)),{threshold:.45}).observe(w));
+}}
 /* ---------- cursor, clock ---------- */
 if(fine&&G){const c=$('.cur'),l=$('.cur span');const qx=G.quickTo(c,'x',{duration:.14,ease:'power3'}),qy=G.quickTo(c,'y',{duration:.14,ease:'power3'});
  addEventListener('pointermove',e=>{qx(e.clientX);qy(e.clientY)});
