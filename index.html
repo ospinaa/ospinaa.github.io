@@ -646,6 +646,26 @@ footer button:hover{background:var(--pastel);color:var(--negro)}
 @media (prefers-reduced-motion:reduce){.wc.auto .wv img{animation:none}}
 @media (max-width:900px){.dlist li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (min-width:901px) and (max-height:800px){.dlist a{padding:7px 0}}
+
+/* ---------- próximamente ---------- */
+.soon{--c:var(--pastel);padding:6px;border-radius:22px;background:repeating-linear-gradient(-45deg,var(--c) 0 12px,var(--negro) 12px 24px);margin-top:clamp(14px,2vw,26px)}
+.lv-poppy .soon{--c:var(--poppy)}.lv-punchy .soon{--c:var(--punchy)}.lv-off .soon{--c:var(--off)}
+.soon .in{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(20px,3vw,48px);align-items:end;padding:clamp(18px,2vw,26px) clamp(20px,2.6vw,36px);border-radius:16px;background:var(--n2)}
+.soon .k{grid-column:1;margin:0 0 6px;display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:12px;color:var(--c)}
+.soon .k i{width:9px;height:9px;border-radius:50%;background:var(--c);animation:soonrec 1.6s steps(1) infinite}
+@keyframes soonrec{50%{opacity:.15}}
+.soon b{grid-column:1;font-family:var(--fd);font-weight:900;font-stretch:66%;font-size:clamp(46px,6.2vw,96px);line-height:.82;text-transform:uppercase;color:var(--off)}
+.soon .d{grid-column:2;grid-row:1/3;align-self:end;margin:0 0 .2em;max-width:34ch;justify-self:end;text-align:right;font-size:clamp(15px,1.25vw,18px);line-height:1.45;color:rgba(249,249,249,.78)}
+.soon.side{grid-column:2/-1;align-self:center;margin-top:0}
+.soon.side .in{grid-template-columns:minmax(0,1fr);row-gap:0;container-type:inline-size}
+.soon.side b{font-size:min(96px,15.5cqi)}
+.soon.side .d{grid-column:1;grid-row:auto;justify-self:start;text-align:left;margin:14px 0 0}
+@media (max-width:760px){
+ .soon .in{grid-template-columns:minmax(0,1fr)}
+ .soon .d{grid-column:1;grid-row:auto;justify-self:start;text-align:left;margin:12px 0 0}
+}
+@media (max-width:980px){.soon.side .in{padding:16px 14px}.soon.side .d{font-size:14px;margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.soon .k i{animation:none}}
 </style>
 
 <link rel="icon" type="image/png" href="assets/logo-icon.png">
@@ -884,13 +904,13 @@ const webCard=(o,i)=>`<a class="wc${i%2?' rev':''}" href="${o.url}" target="_bla
  </div>
  <svg class="wburst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="${star(12,50,38)}"/><text x="50" y="47">EN</text><text x="50" y="62">LÍNEA</text></svg>
 </a>`;
+const soon=(txt,side)=>`<div class="soon${side?' side':''}"><div class="in"><p class="k"><i></i>En proceso</p><b>Próximamente</b><p class="d">${esc(txt)}</p></div></div>`;
 const LAYOUT={
  ilustracion:c=>muro(),
- animacion:c=>`<div class="feat vfeat">${vidCard(VIDS[0])}<div class="side">${vidCard(VIDS[1])}</div></div><div class="vwide">${vidCard(VIDS[2])}</div><div class="row3">${[4,5,6].map(i=>slot(c,i,'1:1','Motion para redes','chispa')).join('')}</div>`,
- video:c=>`<div class="sub"><h3>Reels</h3></div><div class="reels">${[1,2,3,4].map(i=>REELS[i-1]?reelCard(REELS[i-1],c,i):`<div class="phone" data-slot="${c.id}-${pad(i)}" data-cursor="ver"><div class="body">${ph(i,'9:16','Reel vertical','play')}</div><div class="meta"><div class="pills" style="gap:6px"><span class="chip c-pastel">#reel</span><span class="chip c-poppy">#marca</span></div><b>Nombre del reel</b><div class="mini"><span><b>00K</b>vistas</span><span><b>00</b>guardados</span></div></div></div>`).join('')}</div>
-   <div class="sub"><h3>Otros videos</h3></div><div class="players">${[5,6].map(i=>`<div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Video horizontal','play')}${bar}<div class="cap"><b>Nombre del video</b><span class="chip c-pastel">#youtube</span></div></div>`).join('')}</div>`,
+ animacion:c=>`<div class="feat vfeat">${vidCard(VIDS[0])}<div class="side">${vidCard(VIDS[1])}</div></div><div class="vwide">${vidCard(VIDS[2])}</div>${soon('Motion para redes y nuevas animaciones en camino.')}`,
+ video:c=>`<div class="sub"><h3>Reels</h3></div><div class="reels">${REELS.map((r,k)=>reelCard(r,c,k+1)).join('')}${soon('Más reels y videos para marcas en edición.',1)}</div>`,
  web:c=>`<div class="webs">${WEBS.map(webCard).join('')}</div>`,
- produccion:c=>[1,2].map(i=>`<div class="trailer ${i===2?'rev':''}"><div class="txt"><span class="chip c-poppy">#${i===1?'tráiler':'cortometraje'}</span><h3>Nombre de la producción</h3><p>Proyecto: una o dos líneas sobre la idea, el cliente y tu papel en la producción.</p><a href="#produccion">Ver video</a></div><div class="player" data-slot="${c.id}-${pad(i)}" data-cursor="play">${ph(i,'16:9','Producción audiovisual','camara')}${bar}</div></div>`).join('')};
+ produccion:c=>soon('Las primeras producciones están en camino: tráilers y cortometrajes.')};
 $('#tiles').innerHTML=CATS.map(c=>`<a class="tile ${c.tile}" href="#${c.id}" data-go="#${c.id}" data-cat="${c.col}" data-cursor="entrar"><span class="num"><span>${pad(c.n)}</span><span>/${pad(CATS.length)}</span></span>${icon(c.icon)}<b>${esc(c.name)}</b><small>Ver proyectos</small></a>`).join('');
 $('#levels').innerHTML=CATS.map((c,k)=>`<section class="lvl lv-${c.tone}" id="${c.id}">
   <div class="tk ${c.tk} ${k%2?'tilt-b':'tilt-a'}"><div class="tr" data-dir="${k%2?1:-1}" data-words="${esc(c.name)}"></div></div>
